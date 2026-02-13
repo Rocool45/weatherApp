@@ -1,0 +1,53 @@
+<div class="weather-dashboard">
+    <h2>Search Weather </h2>
+  <div class="search-bar">
+    <input #cityN placeholder="Search city..." />
+    <button (click)="getWeather(cityN.value,cityN)">Search</button>
+  </div>
+  <div *ngIf="data" class="dashboard-card">
+
+    <div class="left-info">
+      <h1 class="temp">{{ data.main.temp }}°C</h1>
+      <h2 class="desc">{{ data.weather[0].description }}</h2>
+
+      <div class="extra">
+        <div>💨 Wind {{ data.wind.speed }} km/h</div>
+        <div>💧 Humidity {{ data.main.humidity }}%</div>
+      </div>
+    </div>
+
+    <div class="center-icon">
+      <img
+        [src]="'https://openweathermap.org/img/wn/' + data.weather[0].icon + '@4x.png'"
+      />
+    </div>
+
+    <div class="right-forecast">
+
+      <div class="forecast-item active">
+        <span>Today</span>
+        <span>{{ data.main.temp }}°</span>
+      </div>
+
+         <div class="forecast-item">
+        <span>Sunrise</span>
+        <span>{{data.sys.sunrise  * 1000 | date:'shortTime'}}</span>
+      </div>
+
+
+      <div class="forecast-item">
+        <span> Sunset</span>
+        <span>{{data.sys.sunset  * 1000 | date:'shortTime' }}</span>
+      </div>
+
+   
+      <div class="forecast-item">
+        <span>City</span>
+        <span>{{data.name}}</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
